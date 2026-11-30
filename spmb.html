@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPMB Online - MTs Nurul Iman Dempok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #059652;
+      color: #ffffff;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .namalogo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo-img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .hamburger {
+      display: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .navigasi {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .navigasi a {
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .navigasi a:hover,
+    .navigasi a.aktif-link {
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 36px auto 0;
+      padding: 0 20px;
+    }
+
+    .kepala-spmb {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .kepala-spmb h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .kepala-spmb p {
+      color: #475569;
+      font-size: 15px;
+    }
+
+    .grid-spmb {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .kartu-box {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .kartu-box h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .kartu-box ul {
+      padding-left: 18px;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .kartu-box li {
+      margin-bottom: 6px;
+    }
+
+    .gelombang-item {
+      font-size: 14px;
+      color: #334155;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .gelombang-item:last-child {
+      border-bottom: none;
+    }
+
+    .gelombang-item strong {
+      color: #047842;
+      display: block;
+    }
+
+    .form-grup {
+      margin-bottom: 14px;
+    }
+
+    .form-grup label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 5px;
+    }
+
+    .form-grup input,
+    .form-grup select,
+    .form-grup textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #0f172a;
+      background-color: #ffffff;
+    }
+
+    .form-grup input:focus,
+    .form-grup select:focus,
+    .form-grup textarea:focus {
+      outline: none;
+      border-color: #059652;
+      box-shadow: 0 0 0 3px rgba(5, 150, 82, 0.14);
+    }
+
+    .btn-daftar {
+      width: 100%;
+      background-color: #059652;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-daftar:hover:not(:disabled) {
+      background-color: #047842;
+    }
+
+    .btn-daftar:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .status-box.sukses {
+      display: block;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .status-box.error {
+      display: block;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .btn-wa-kirim {
+      display: inline-block;
+      margin-top: 10px;
+      background-color: #059652;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 8px;
+    }
+
+    .footer-mts {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      margin-top: 48px;
+      font-size: 14px;
+    }
+
+    .footer-isi {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    .footer-kolom h3,
+    .footer-kolom h4 {
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .footer-kolom ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-kolom li {
+      margin-bottom: 6px;
+    }
+
+    .footer-kolom a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .footer-kolom a:hover {
+      color: #34d399;
+      text-decoration: underline;
+    }
+
+    .footer-bawah {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 760px) {
+      .grid-spmb {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hamburger {
+        display: block;
+      }
+
+      .navigasi {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #047842;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        z-index: 10;
+      }
+
+      .navigasi.aktif {
+        display: flex;
+      }
+
+      .navigasi a {
+        width: 100%;
+        padding: 14px 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .kepala-spmb h1 {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="namalogo">
+      <img src="logomts.png" alt="Logo MTs Nurul Iman" class="logo-img" />
+      <span>MTs Nurul Iman</span>
+    </div>
+
+    <button type="button" class="hamburger" id="tombolMenu" aria-label="Buka menu">
+      &#9776;
+    </button>
+
+    <div class="navigasi" id="menuNavigasi">
+      <a href="beranda.html">Beranda</a>
+      <a href="visimisi.html">Visi &amp; Misi</a>
+      <a href="profil.html">Profil Manajemen</a>
+      <a href="spmb.html" class="aktif-link">SPMB Online</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="kepala-spmb">
+      <h1>SPMB MTs Nurul Iman Dempok (TA 2027–2028)</h1>
+      <p>Penerimaan Murid Baru — Religius, Kreatif, Berprestasi. Isi formulir di bawah ini untuk mendaftar secara online.</p>
+    </section>
+
+    <div class="grid-spmb">
+      <div>
+        <section class="kartu-box">
+          <h2>Gelombang Pendaftaran</h2>
+          <div class="gelombang-item">
+            <strong>Gelombang 1</strong>
+            1 November – 31 Desember 2026
+          </div>
+          <div class="gelombang-item">
+            <strong>Gelombang 2</strong>
+            1 Januari – 31 Maret 2027
+          </div>
+          <div class="gelombang-item">
+            <strong>Gelombang 3</strong>
+            1 April – 30 Juni 2027
+          </div>
+        </section>
+
+        <section class="kartu-box">
+          <h2>Syarat Pendaftaran</h2>
+          <ul>
+            <li>Mengisi Formulir Pendaftaran</li>
+            <li>Ijazah / SKL</li>
+            <li>FC Kartu Keluarga (KK)</li>
+            <li>FC Akta Kelahiran</li>
+            <li>FC KIP / PKH (jika ada)</li>
+          </ul>
+        </section>
+
+        <section class="kartu-box">
+          <h2>Benefit (Kuota 40 Pendaftar Pertama)</h2>
+          <ul>
+            <li>Atribut sekolah</li>
+            <li>Voucher pendidikan</li>
+            <li>Seragam biru putih dan pramuka</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="kartu-box">
+        <h2>Formulir Pendaftaran Siswa Baru</h2>
+        <form id="formSpmb">
+          <div class="form-grup">
+            <label for="nama">Nama Lengkap Calon Siswa *</label>
+            <input type="text" id="nama" name="nama" required placeholder="Contoh: Ahmad Fauzi" />
+          </div>
+
+          <div class="form-grup">
+            <label for="jk">Jenis Kelamin *</label>
+            <select id="jk" name="jk" required>
+              <option value="">-- Pilih --</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </div>
+
+          <div class="form-grup">
+            <label for="asalSekolah">Asal Sekolah (SD/MI) *</label>
+            <input type="text" id="asalSekolah" name="asalSekolah" required placeholder="Contoh: MI Nurul Iman Dempok" />
+          </div>
+
+          <div class="form-grup">
+            <label for="gelombang">Gelombang Pendaftaran *</label>
+            <select id="gelombang" name="gelombang" required>
+              <option value="Gelombang 1 (1 Nov - 31 Des 2026)">Gelombang 1 (1 Nov – 31 Des 2026)</option>
+              <option value="Gelombang 2 (1 Jan - 31 Mar 2027)">Gelombang 2 (1 Jan – 31 Mar 2027)</option>
+              <option value="Gelombang 3 (1 Apr - 30 Jun 2027)">Gelombang 3 (1 Apr – 30 Jun 2027)</option>
+            </select>
+          </div>
+
+          <div class="form-grup">
+            <label for="noWa">Nomor WhatsApp Orang Tua / Wali *</label>
+            <input type="tel" id="noWa" name="noWa" required placeholder="Contoh: 081234567890" />
+          </div>
+
+          <div class="form-grup">
+            <label for="kipPkh">Kepemilikan KIP / PKH</label>
+            <select id="kipPkh" name="kipPkh">
+              <option value="Tidak Ada">Tidak Ada</option>
+              <option value="Ada KIP">Ada KIP</option>
+              <option value="Ada PKH">Ada PKH</option>
+              <option value="Ada KIP & PKH">Ada KIP &amp; PKH</option>
+            </select>
+          </div>
+
+          <div class="form-grup">
+            <label for="alamat">Alamat Lengkap</label>
+            <textarea id="alamat" name="alamat" rows="2" placeholder="Desa / Dusun / RT RW / Kecamatan"></textarea>
+          </div>
+
+          <button type="submit" class="btn-daftar" id="btnDaftar">Kirim Pendaftaran</button>
+        </form>
+
+        <div class="status-box" id="statusBox"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer-mts">
+    <div class="footer-isi">
+      <div class="footer-kolom">
+        <h3>MTs Nurul Iman</h3>
+        <p>Terwujudnya lulusan yang berakhlak mulia, berilmu, berprestasi serta berbudaya lingkungan.</p>
+      </div>
+
+      <div class="footer-kolom">
+        <h4>Menu Cepat</h4>
+        <ul>
+          <li><a href="beranda.html">Beranda</a></li>
+          <li><a href="visimisi.html">Visi &amp; Misi</a></li>
+          <li><a href="profil.html">Profil Manajemen</a></li>
+          <li><a href="spmb.html">SPMB Online</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-kolom">
+        <h4>Kontak Madrasah</h4>
+        <p>Jl. Cukir Mojowarno Gg. Masjid Dempok Diwek Jombang</p>
+        <p>WA/Telp: 0858-5991-4324</p>
+        <p>Senin–Sabtu, 07.00–13.00 WIB</p>
+      </div>
+    </div>
+
+    <div class="footer-bawah">
+      <p>&copy; 2026 MTs Nurul Iman. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <script>
+    const tombolMenu = document.getElementById("tombolMenu");
+    const menuNavigasi = document.getElementById("menuNavigasi");
+
+    tombolMenu.addEventListener("click", function () {
+      menuNavigasi.classList.toggle("aktif");
+    });
+
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby_B0l2APVP75-27rlI2G1qNKtkIfiPtbqu-at8J4Ty5ctnaPQtXYCjstNDIHzgX2dZ_A/exec";
+    const NO_WA_PANITIA = "6285859914324";
+
+    const formSpmb = document.getElementById("formSpmb");
+    const btnDaftar = document.getElementById("btnDaftar");
+    const statusBox = document.getElementById("statusBox");
+
+    // Buat iframe tersembunyi agar halaman tidak pindah/reload
+    const iframeTarget = document.createElement("iframe");
+    iframeTarget.name = "iframeSpmbTarget";
+    iframeTarget.style.display = "none";
+    document.body.appendChild(iframeTarget);
+
+    formSpmb.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const payload = {
+        nama: document.getElementById("nama").value.trim(),
+        jk: document.getElementById("jk").value,
+        asalSekolah: document.getElementById("asalSekolah").value.trim(),
+        gelombang: document.getElementById("gelombang").value,
+        noWa: document.getElementById("noWa").value.trim(),
+        kipPkh: document.getElementById("kipPkh").value,
+        alamat: document.getElementById("alamat").value.trim()
+      };
+
+      const pesanWa = encodeURIComponent(
+        `Assalamu'alaikum Panitia SPMB MTs Nurul Iman Dempok,\n` +
+        `Saya ingin konfirmasi pendaftaran siswa baru:\n` +
+        `- Nama: ${payload.nama}\n` +
+        `- Jenis Kelamin: ${payload.jk}\n` +
+        `- Asal Sekolah: ${payload.asalSekolah}\n` +
+        `- Gelombang: ${payload.gelombang}\n` +
+        `- No. WA: ${payload.noWa}\n` +
+        `- KIP/PKH: ${payload.kipPkh}`
+      );
+      const linkWa = `https://wa.me/${NO_WA_PANITIA}?text=${pesanWa}`;
+
+      btnDaftar.disabled = true;
+      btnDaftar.textContent = "Mengirim data...";
+      statusBox.className = "status-box";
+      statusBox.innerHTML = "";
+
+      // Buat form sementara untuk POST langsung ke Web App Apps Script
+      const formKirim = document.createElement("form");
+      formKirim.action = APPS_SCRIPT_URL;
+      formKirim.method = "POST";
+      formKirim.target = "iframeSpmbTarget";
+      formKirim.style.display = "none";
+
+      Object.entries(payload).forEach(([key, val]) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = val;
+        formKirim.appendChild(input);
+      });
+
+      document.body.appendChild(formKirim);
+      formKirim.submit();
+      document.body.removeChild(formKirim);
+
+      setTimeout(() => {
+        formSpmb.reset();
+        btnDaftar.disabled = false;
+        btnDaftar.textContent = "Kirim Pendaftaran";
+        statusBox.className = "status-box sukses";
+        statusBox.innerHTML =
+          `<strong>Pendaftaran sudah dikirim!</strong> Silakan cek rekap Google Sheets dan lanjutkan konfirmasi ke panitia via WhatsApp:<br />` +
+          `<a href="${linkWa}" target="_blank" rel="noopener noreferrer" class="btn-wa-kirim">Kirim Konfirmasi ke WA Panitia</a>`;
+      }, 1200);
+    });
+  </script>
+</body>
+</html>

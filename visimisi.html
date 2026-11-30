@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MTs Nurul Iman Dempok</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #059652;
+      color: #ffffff;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .namalogo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .logo-img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .hamburger {
+      display: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .navigasi {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .navigasi a {
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .navigasi a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      flex: 1;
+      max-width: 960px;
+      width: 100%;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    .footer-mts {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      margin-top: 48px;
+      font-size: 14px;
+    }
+
+    .footer-isi {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    .footer-kolom h3,
+    .footer-kolom h4 {
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .footer-kolom ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-kolom li {
+      margin-bottom: 6px;
+    }
+
+    .footer-kolom a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .footer-kolom a:hover {
+      color: #34d399;
+      text-decoration: underline;
+    }
+
+    .footer-bawah {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 600px) {
+      .hamburger {
+        display: block;
+      }
+
+      .navigasi {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #047842;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        z-index: 10;
+      }
+
+      .navigasi.aktif {
+        display: flex;
+      }
+
+      .navigasi a {
+        width: 100%;
+        padding: 14px 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="namalogo">
+      <img src="logomts.png" alt="Logo MTs Nurul Iman" class="logo-img" />
+      <span>MTs Nurul Iman</span>
+    </div>
+
+    <button type="button" class="hamburger" id="tombolMenu" aria-label="Buka menu">
+      &#9776;
+    </button>
+
+    <div class="navigasi" id="menuNavigasi">
+      <a href="beranda.html">Beranda</a>
+      <a href="visimisi.html">Visi &amp; Misi</a>
+      <a href="profil.html">Profil Manajemen</a>
+      <a href="spmb.html">SPMB Online</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Isi halaman ditaruh di sini -->
+  </main>
+
+  <footer class="footer-mts">
+    <div class="footer-isi">
+      <div class="footer-kolom">
+        <h3>MTs Nurul Iman</h3>
+        <p>Terwujudnya lulusan yang berakhlak mulia, berilmu, berprestasi serta berbudaya lingkungan.</p>
+      </div>
+
+      <div class="footer-kolom">
+        <h4>Menu Cepat</h4>
+        <ul>
+          <li><a href="beranda.html">Beranda</a></li>
+          <li><a href="visimisi.html">Visi &amp; Misi</a></li>
+          <li><a href="profil.html">Profil Manajemen</a></li>
+          <li><a href="spmb.html">SPMB Online</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-kolom">
+        <h4>Kontak Madrasah</h4>
+        <p>Jl. Cukir Mojowarno Gg. Masjid Dempok Diwek Jombang</p>
+        <p>WA/Telp: 0858-5991-4324</p>
+        <p>Senin–Sabtu, 07.00–13.00 WIB</p>
+      </div>
+    </div>
+
+    <div class="footer-bawah">
+      <p>&copy; 2026 MTs Nurul Iman. Seluruh hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <script>
+    const tombolMenu = document.getElementById("tombolMenu");
+    const menuNavigasi = document.getElementById("menuNavigasi");
+
+    tombolMenu.addEventListener("click", function () {
+      menuNavigasi.classList.toggle("aktif");
+    });
+  </script>
+</body>
+</html>
