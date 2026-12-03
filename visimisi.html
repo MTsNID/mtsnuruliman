@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MTs Nurul Iman Dempok</title>
+  <title>Visi &amp; Misi - MTs Nurul Iman Dempok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
@@ -12,10 +15,10 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f8fafc;
       color: #1e293b;
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -37,7 +40,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: bold;
+      font-weight: 700;
       font-size: 18px;
     }
 
@@ -70,22 +73,131 @@
       font-size: 14px;
     }
 
-    .navigasi a:hover {
+    .navigasi a:hover,
+    .navigasi a.aktif-link {
       text-decoration: underline;
+      font-weight: 600;
     }
 
-    main {
+    .main-visimisi {
       flex: 1;
-      max-width: 960px;
       width: 100%;
-      margin: 32px auto;
-      padding: 0 20px;
+    }
+
+    /* Visi di atas dengan background foto siswa */
+    .hero-visi {
+      position: relative;
+      width: 100%;
+      min-height: 400px;
+      background: url("fotbar2.jpeg") center / cover no-repeat;
+      background-color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .hero-visi::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 23, 42, 0.65) 0%,
+        rgba(15, 23, 42, 0.82) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-visi-isi {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+
+    .label-visi {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      margin-bottom: 12px;
+    }
+
+    .teks-visi {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .sub-visi {
+      margin-top: 14px;
+      font-size: 14.5px;
+      color: #e2e8f0;
+    }
+
+    /* Misi di bawah tanpa background foto atau border aneh */
+    .bagian-misi {
+      max-width: 900px;
+      margin: 56px auto 24px;
+      padding: 0 24px;
+    }
+
+    .label-misi {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #059652;
+      margin-bottom: 8px;
+    }
+
+    .judul-misi {
+      font-size: 26px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 24px;
+    }
+
+    .daftar-misi {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .daftar-misi li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #1e293b;
+    }
+
+    .nomor-misi {
+      font-size: 13px;
+      font-weight: 700;
+      color: #059652;
+      min-width: 24px;
+      padding-top: 2px;
+      flex-shrink: 0;
     }
 
     .footer-mts {
       background-color: #0f172a;
       color: #e2e8f0;
-      margin-top: 48px;
+      margin-top: 56px;
       font-size: 14px;
     }
 
@@ -158,6 +270,31 @@
         padding: 14px 24px;
         border-top: 1px solid rgba(255, 255, 255, 0.15);
       }
+
+      .hero-visi {
+        min-height: 320px;
+      }
+
+      .hero-visi-isi {
+        padding: 44px 20px;
+      }
+
+      .teks-visi {
+        font-size: 22px;
+      }
+
+      .bagian-misi {
+        margin: 44px auto 16px;
+        padding: 0 20px;
+      }
+
+      .judul-misi {
+        font-size: 22px;
+      }
+
+      .daftar-misi li {
+        font-size: 14.5px;
+      }
     }
   </style>
 </head>
@@ -174,14 +311,40 @@
 
     <div class="navigasi" id="menuNavigasi">
       <a href="beranda.html">Beranda</a>
-      <a href="visimisi.html">Visi &amp; Misi</a>
+      <a href="visimisi.html" class="aktif-link">Visi &amp; Misi</a>
       <a href="profil.html">Profil Manajemen</a>
       <a href="spmb.html">SPMB Online</a>
     </div>
   </header>
 
-  <main>
-    <!-- Isi halaman ditaruh di sini -->
+  <main class="main-visimisi">
+    <!-- Visi di atas dengan background foto siswa -->
+    <section class="hero-visi">
+      <div class="hero-visi-isi">
+        <span class="label-visi">Visi Madrasah</span>
+        <p class="teks-visi">
+          Terwujudnya Lulusan Yang Berakhlaq Mulia, Berilmu, Berprestasi serta Berbudaya Lingkungan
+        </p>
+        <p class="sub-visi">MTs Nurul Iman Dempok, Diwek, Jombang</p>
+      </div>
+    </section>
+
+    <!-- Misi di bawah tanpa background foto atau border aneh -->
+    <section class="bagian-misi">
+      <span class="label-misi">Langkah &amp; Komitmen</span>
+      <h1 class="judul-misi">Misi Madrasah</h1>
+      <ol class="daftar-misi">
+        <li><span class="nomor-misi">01</span><span>Menjadikan anak istiqomah dalam beribadah dan taat kepada Allah SWT serta Rasul-Nya.</span></li>
+        <li><span class="nomor-misi">02</span><span>Melaksanakan pembelajaran dan bimbingan secara efektif, sehingga setiap siswa dapat berkembang secara optimal, sesuai dengan potensi yang dimiliki.</span></li>
+        <li><span class="nomor-misi">03</span><span>Menumbuhkan semangat keunggulan secara intensif kepada seluruh warga Madrasah baik dalam prestasi akademik maupun non akademik.</span></li>
+        <li><span class="nomor-misi">04</span><span>Menciptakan lingkungan Madrasah yang sehat, bersih, indah, dan nyaman.</span></li>
+        <li><span class="nomor-misi">05</span><span>Mendorong dan membantu setiap siswa untuk mengenali potensi dirinya, sehingga dapat dikembangkan secara lebih optimal.</span></li>
+        <li><span class="nomor-misi">06</span><span>Menerapkan manajemen partisipatif dengan melibatkan seluruh warga Madrasah dan Komite Madrasah.</span></li>
+        <li><span class="nomor-misi">07</span><span>Menyediakan guru-guru yang profesional dan bertanggung jawab atas keberhasilan tugasnya.</span></li>
+        <li><span class="nomor-misi">08</span><span>Menyediakan sarana prasarana yang memadai untuk memudahkan keberlangsungan proses belajar mengajar yang baik.</span></li>
+        <li><span class="nomor-misi">09</span><span>Mengondisikan lingkungan dan komunikasi warga Madrasah yang senantiasa mengekspresikan akhlak Al-Karimah.</span></li>
+      </ol>
+    </section>
   </main>
 
   <footer class="footer-mts">
@@ -224,3 +387,4 @@
   </script>
 </body>
 </html>
+```[cite: 5]
